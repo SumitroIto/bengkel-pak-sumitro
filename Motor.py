@@ -4,16 +4,33 @@ import pandas
 import streamlit as st
 from sklearn.tree import DecisionTreeClassifier
 
+
+
 # Ini buat bikin tampilannya kayak aplikasi HP, bukan kayak website jadul
 
-st.title("Aplikasi Diagnosa Bengkel Pak Sumitro")
-st.write("Isi hasil pengukuran motor, terus pencet tombol CEK!")
+st.title("Diagnosa Motor SMK AZZAHRA SEPATAN")
+st.write("Selamat Datang Di Bengkel Pak Sumitro Silahkan CEK MOTOR!")
+
+#ini buat ganti warna background
+st.markdown("""<style>
+    .stApp{
+        background-color:#87CEEB;
+    }
+    </style>
+    """,unsafe_allow_html=True)
+
 st.set_page_config(
+    
     page_title="Bengkel Pak Sumitro",
     page_icon="🛵",
     layout="centered"
 )
 
+#ini logo diluar set_page_config
+col1, col2, col3 = st.columns([1, 1, 1])
+with col2: st.image("logo.png", width=120)
+
+st.markdown("")
 st.markdown("<h1 style='text-align: center; color: #FF4B4B;'>🛵 BENGKEL PAK SUMITRO</h1>", unsafe_allow_html=True)
 st.markdown("<p style='text-align: center;'>Diagnosa Motor Cepat, Tanpa Bongkar!</p>", unsafe_allow_html=True)
 st.divider()
@@ -50,7 +67,6 @@ if st.button("🔍 CEK MOTOR SEKARANG", use_container_width=True):
         st.warning("⚠️ PERLU SERVIS - Cek Kabel Lampu / Klakson!")
     else:
         st.error("🆘 AKI SOAK - Segera Ganti Aki!")
-
 
 if st.button("CEK MOTOR"):
     hasil = model.predict([[aki, busi, lampu, klakson, starter]])[0]
