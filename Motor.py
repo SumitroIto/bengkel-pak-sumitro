@@ -18,11 +18,17 @@ st.markdown("""<style>
     """,unsafe_allow_html=True)
 
 st.set_page_config(
-    
     page_title="Bengkel Pak Sumitro",
     page_icon="🛵",
     layout="centered"
 )
+
+#Ini Sidebar, Menu Diri
+st.sidebar.image("logo.png", width=100),
+st.sidebar.title("Menu Bengkel"),
+st.sidebar.write("SMK Azzahra Sepatan"),
+menu = st.sidebar.selectbox("Pilih Menu", ["Diagnosa", "Laporan",])
+st.sidebar.write(f"Kamu Pilih: {menu}")
 
 #ini logo diluar set_page_config
 col1, col2, col3 = st.columns([1, 1, 1])
@@ -55,16 +61,6 @@ with tab2:
     st.write("Halo, Saya Pak Sumitro!")
     st.write("Guru Kelistrikan Sepeda Motor, SMK Azzahra Sepatan,")
     st.write("Aplkasi ii di Buat dari NOL, untuk anak-anak SMK,")
-
-st.set_page_config
-#Ini Sidebar, Menu Diri
-st.sidebar.image("logo.png", width=100),
-st.sidebar.title("Menu Bengkel"),
-st.sidebar.write("SMK Azzahra Sepatan"),
-
-menu = st.sidebar.selectbox("Pilih Menu", ["Diagnosa", "Laporan", "TentangSaya"])
-
-st.sidebar.write(f"Kamu Pilih: {menu}")
 
 # Data latih, sama kayak kemarin
 data = {
