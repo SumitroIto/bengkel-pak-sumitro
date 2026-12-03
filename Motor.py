@@ -4,8 +4,6 @@ import pandas
 import streamlit as st
 from sklearn.tree import DecisionTreeClassifier
 
-
-
 # Ini buat bikin tampilannya kayak aplikasi HP, bukan kayak website jadul
 
 st.title("Diagnosa Motor SMK AZZAHRA SEPATAN")
@@ -34,6 +32,39 @@ st.markdown("")
 st.markdown("<h1 style='text-align: center; color: #FF4B4B;'>🛵 BENGKEL PAK SUMITRO</h1>", unsafe_allow_html=True)
 st.markdown("<p style='text-align: center;'>Diagnosa Motor Cepat, Tanpa Bongkar!</p>", unsafe_allow_html=True)
 st.divider()
+
+tab1, tab2 = st.tabs(["Diagnosa", "Tentang Saya"])
+
+with tab1:
+#Ini metric, angka gede
+    m1, m2, m3 = st.columns(3)
+
+with m1:
+    st.metric("Total Motor Dicek", "10 Motor")
+
+with m2:
+    st.metric("Motor Bagus", "7 Motor")
+
+with m3:
+    st.metric("Perlu Servis", "3 Motor")
+
+    st.write("Ini tab Diagnosa, isi Pengukuran Motor disini Voltase Aki : 12.50 Tegangan Busi: 9.50")
+    #Taruh semua yang aki, busi, lampu, tombol CEK di sini
+
+with tab2:
+    st.write("Halo, Saya Pak Sumitro!")
+    st.write("Guru Kelistrikan Sepeda Motor, SMK Azzahra Sepatan,")
+    st.write("Aplkasi ii di Buat dari NOL, untuk anak-anak SMK,")
+
+st.set_page_config
+#Ini Sidebar, Menu Diri
+st.sidebar.image("logo.png", width=100),
+st.sidebar.title("Menu Bengkel"),
+st.sidebar.write("SMK Azzahra Sepatan"),
+
+menu = st.sidebar.selectbox("Pilih Menu", ["Diagnosa", "Laporan", "TentangSaya"])
+
+st.sidebar.write(f"Kamu Pilih: {menu}")
 
 # Data latih, sama kayak kemarin
 data = {
@@ -67,15 +98,3 @@ if st.button("🔍 CEK MOTOR SEKARANG", use_container_width=True):
         st.warning("⚠️ PERLU SERVIS - Cek Kabel Lampu / Klakson!")
     else:
         st.error("🆘 AKI SOAK - Segera Ganti Aki!")
-
-if st.button("CEK MOTOR"):
-    hasil = model.predict([[aki, busi, lampu, klakson, starter]])[0]
-    st.success(f"HASIL DIAGNOSA: {hasil}")
-
-    if hasil == "bagus":
-        st.write("Motor aman, bisa langsung jalan!")
-    elif hasil == "perlu servis":
-        st.write("Mesin bagus, cek kabel lampu / klakson!")
-    else:
-        st.write("Aki soak, sebaiknya ganti aki!")
-
